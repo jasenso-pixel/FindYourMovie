@@ -1,0 +1,66 @@
+<html>
+    <head>
+        <title>Movie Night: Find A Movie</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="movies.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <h1>Movie Night</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="movies.html">Find A Movie</a></li>
+                <li><a href="help.html">Help</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section class="movie-banner">
+                <h2>Find a Movie That Everyone Will Like!</h2>
+                <p>Combine your group's preferences to find the perfect movie.</p>
+            
+
+            <div class="movie-layout">
+                <section class="group-section">
+                    <div class="group-name">
+                        <h2>Create and Name Your Movie Night Group</h2>
+                        <label for="groupName">Group Name:</label>
+                        <input type="text" id="groupName" placeholder="Ex: Girls Friday Night">
+                    </div>
+
+                    <div class="preferences">
+                        <h2>Add Group Members and Preferences</h2>
+                        <div id="groupMembers">
+                        </div>
+
+                        <button onclick="addPerson()">
+                            + Add Person
+                        </button>
+
+                        <button onclick="findMovies()">
+                            Find the Best Movie
+                        </button>
+                    </div>
+                </section>
+
+                <section class="results-section">
+                    <h2>Movie Results:</h2>
+
+                    <div id="movieResults">
+                        <p>Your movie recommendations will appear here.</p>
+                    </div>
+                </section>
+            </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Movie Night | INST377 2026</p>
+        </footer>
+    </body>
+</html>
