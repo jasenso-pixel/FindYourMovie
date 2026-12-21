@@ -1,13 +1,19 @@
 <html>
     <head>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
         <title>Movie Night: Find A Movie</title>
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="movies.js" defer></script>
     </head>
 
     <body>
         <header>
+            <img src="popcorn.png" alt="Popcorn" class="title-pic">
             <h1>Movie Night</h1>
+            <img src="popcorn.png" alt="Popcorn" class="title-pic">
         </header>
 
         <nav>
@@ -50,13 +56,17 @@
 
                 <section class="results-section">
                     <h2>Movie Results:</h2>
-
-                    <div id="movieResults">
-                        <p>Your movie recommendations will appear here.</p>
+                    <canvas id="matchChart"></canvas>
+                    <div class="swiper">
+                        <div class="swiper-wrapper" id="movieResults"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
                     </div>
-                </section>
+                </section>    
             </div>
             </section>
+            <h2>Recent Movie Nights</h2>
+            <ul id="recentGroups"></ul>
         </main>
 
         <footer>

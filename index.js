@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -17,13 +16,17 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/index.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/groups', async (req, res) => {
+  console.log('Attempting to get all Groups');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase
+    .from('movie_groups')
+    .select()
+    .order('created_at', { ascending: false })
+    .limit(5);
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,30 +40,21 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/groups', async (req, res) => {
+  console.log('Attempting to add Group');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
+  const groupName = req.body.groupName;
+  const members = req.body.members;
+  const topMovie = req.body.topMovie;
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('movie_groups')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        group_name: groupName,
+        members: members,
+        top_movie: topMovie,
       },
     ])
     .select();
@@ -77,6 +71,40 @@ app.post('/customer', async (req, res) => {
   }
 });
 
+app.get('/movies', async (req, res) => {
+  console.log('Attempting to get Movies');
+
+  const genres = req.query.genres;
+  const rating = req.query.certification;
+  const runtime = req.query.runtime;
+
+  const url = `https://api.themoviedb.org/3/discover/movie?with_genres=${genres}&certification_country=US&certification.lte=${rating}&with_runtime.lte=${runtime}&sort_by=popularity.desc`;
+
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${process.env.TMDB_TOKEN}`,
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    console.log(`Error: ${JSON.stringify(data)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'Uh Oh! An error occurred when attempting to get movies!',
+    });
+  } else {
+    const movies = [];
+    for (let i = 0; i < data.results.length && i < 10; i++) {
+      movies.push({
+        title: data.results[i].title,
+        genreIds: data.results[i].genre_ids,
+        poster: `https://image.tmdb.org/t/p/w342${data.results[i].poster_path}`,
+      });
+    }
+    res.json(movies);
+  }
+});
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });

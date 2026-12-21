@@ -1,8 +1,8 @@
 body {
     background-color: pink;
     color: black;
-    font-family: Arial, sans-serif;
-    margin: 15;
+    font-family: 'Fredoka', sans-serif;
+    margin: 15px;
 }
 
 header {
@@ -10,6 +10,14 @@ header {
     color: black;
     text-align: center;
     padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+.title-pic {
+    width: 60px;
 }
 
 header h1 {
@@ -19,6 +27,8 @@ header h1 {
 
 nav {
     background-color: rgb(240, 29, 117);
+    border-radius: 15px;
+
 }
 
 nav ul {
@@ -27,6 +37,7 @@ nav ul {
     justify-content: center;
     margin: 5;
     padding: 15px;
+    
 }
 
 nav li {
@@ -68,7 +79,8 @@ button {
 }
 
 button:hover {
-    background-color: white;
+    background-color: rgb(255, 108, 182);
+    color: rgb(255, 255, 255);
 }
 
 footer {
@@ -359,4 +371,9 @@ footer {
     .preference-options {
         flex-direction: column;
     }
+}
+
+.swiper-slide img {
+    width: 200px;
+    border-radius: 10px;
 }
