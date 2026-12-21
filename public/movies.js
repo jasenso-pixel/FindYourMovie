@@ -42,6 +42,8 @@ function addPerson() {
             <option value="150">2.5 Hours</option>
             <option value="180">3 Hours</option>
         </select>
+
+        <button onclick="this.parentElement.remove()">✕</button>
         `;
 
         groupMembers.appendChild(person);
@@ -125,8 +127,11 @@ async function findMovies() {
         img.src = movies[i].poster;
         const text = document.createElement("p");
         text.textContent = movies[i].title + " - " + movies[i].match + "% match";
+        const description = document.createElement("p");
+        description.textContent = movies[i].overview;
         slide.appendChild(img);
         slide.appendChild(text);
+        slide.appendChild(description);
         results.appendChild(slide);
     }
     if (swiper) {

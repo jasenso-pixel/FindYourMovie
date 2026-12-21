@@ -94,12 +94,13 @@ app.get('/movies', async (req, res) => {
       message: 'Uh Oh! An error occurred when attempting to get movies!',
     });
   } else {
-    const movies = [];
+       const movies = [];
     for (let i = 0; i < data.results.length && i < 10; i++) {
       movies.push({
         title: data.results[i].title,
         genreIds: data.results[i].genre_ids,
         poster: `https://image.tmdb.org/t/p/w342${data.results[i].poster_path}`,
+        overview: data.results[i].overview,
       });
     }
     res.json(movies);
