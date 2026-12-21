@@ -72,5 +72,4 @@ Example: `/movies?genres=35|28&certification=PG-13&runtime=120`
 
 ## Future Development
 
-1. Add a button to remove a person from the group.
-2. Show more movie details like the trailer and cast.
+1. Show more movie details like the trailer and cast.
