@@ -19,9 +19,9 @@ npm install
 3. Make a file called `.env` in the main folder and add:
 
 ```
-SUPABASE_URL=your-supabase-project-url
-SUPABASE_KEY=your-supabase-anon-key
-TMDB_TOKEN=your-tmdb-api-read-access-token
+SUPABASE_URL= Your supabase project url
+SUPABASE_KEY= Your supabase anon key
+TMDB_TOKEN= Your tmdb api read access token
 ```
 
 No need to push the `.env` file to github. It is already in `.gitignore`!
